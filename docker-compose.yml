@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: getclient-api
+    environment:
+      - NODE_ENV=production
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      - PORT=3001
+      - CORS_ORIGIN=http://localhost:3000,https://yourapp.com
+    ports:
+      - "3001:3001"
+    restart: always
+    networks:
+      - getclient-network
+
+  nginx:
+    image: nginx:latest
+    container_name: getclient-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - backend
+    networks:
+      - getclient-network
+    restart: always
+
+networks:
+  getclient-network:
+    driver: bridge

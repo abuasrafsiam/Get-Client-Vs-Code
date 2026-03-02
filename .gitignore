@@ -1,0 +1,92 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+*.env
+
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Testing
+coverage/
+.nyc_output/
+*.lcov
+
+# Local env files
+.env.test
+.env.test.local
+
+# Expo
+.expo/
+.expo-shared/
+dist/
+
+# Supabase
+supabase/.branches/
+supabase/.temp/
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+*.pid
+*.seed
+
+# Docker
+docker-compose.override.yml
+
+# Certificate files
+*.pem
+*.crt
+*.key
+ssl/
+
+# Session files
+sessions/
+*.session
+
+# Backup files
+*.sql.backup
+backup/
+
+# Node
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Keep env examples
+!.env.example
+!.env.example.mobile
+
+# Ignore compiled TypeScript
+src/**/*.js
+src/**/*.js.map
